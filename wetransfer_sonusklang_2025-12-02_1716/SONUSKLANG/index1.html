@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>SonusKlang · El sonido que te mueve</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="SonusKlang · Renta de sonido, iluminación y organización de eventos en Ecuador. Producción técnica profesional para bodas, eventos corporativos, bares y conciertos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #020202;
+      --bg-elevated: #050608;
+      --bg-soft: #0b0c10;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --silver: #d1d5db;
+      --border-soft: #1f2933;
+      --accent: #f9fafb; /* blanco como acento elegante */
+      --accent-soft: rgba(209,213,219,0.16);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 20px 40px rgba(0,0,0,0.7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, #111827 0, #020617 40%, #000 80%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(0,0,0,0.82);
+      border-bottom: 1px solid #111827;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-logo-text span:first-child {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .nav-logo-text span:last-child {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      padding: 0.3rem 0.1rem;
+      color: var(--text-muted);
+      transition: color 0.16s ease, transform 0.16s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      font-size: 0.8rem;
+      color: var(--accent);
+      transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: #050816;
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 3.4rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.2rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      background: rgba(15,23,42,0.8);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .badge-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--silver);
+      box-shadow: 0 0 16px rgba(209,213,219,0.9);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3vw + 0.8rem, 3rem);
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 span.highlight {
+      background: linear-gradient(120deg, #ffffff, #d1d5db, #9ca3af);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 33rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.7);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.85);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      background: rgba(15,23,42,0.8);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.16s ease, border 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #020617;
+      border-color: var(--silver);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: var(--silver);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid #1f2937;
+      background:
+        radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      padding: 1.1rem 1.1rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-card img {
+      border-radius: 1.2rem;
+      border: 1px solid #111827;
+      object-fit: cover;
+      height: 220px;
+      width: 100%;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .hero-card-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-card-pill {
+      font-size: 0.7rem;
+      border-radius: 999px;
+      padding: 0.23rem 0.7rem;
+      border: 1px solid #4b5563;
+      color: var(--silver);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 2.8rem 0 2.4rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+    }
+
+    .section-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+    }
+
+    /* SERVICIOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.1rem 1rem;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.6);
+      font-size: 0.84rem;
+    }
+
+    .service-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .service-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .service-card ul {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .service-card ul li::before {
+      content: "•";
+      margin-right: 0.35rem;
+      color: var(--silver);
+    }
+
+    /* PAQUETES */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .plan {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.2rem 1.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan.highlight {
+      border-color: var(--silver);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    }
+
+    .plan h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .plan span.tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .plan p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .plan ul {
+      list-style: none;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .plan ul li::before {
+      content: "✓";
+      margin-right: 0.3rem;
+      color: var(--silver);
+    }
+
+    .plan-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .plan-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      font-size: 0.8rem;
+    }
+
+    .plan.highlight .plan-cta {
+      border-color: var(--silver);
+    }
+
+    /* GALERÍA */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .gallery-item {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #111827;
+      background: #020617;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.7);
+      position: relative;
+      min-height: 180px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0.75rem;
+      bottom: 0.75rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.7);
+      font-size: 0.72rem;
+      color: #e5e7eb;
+    }
+
+    /* CROSS LINK THE CLUB BAND */
+    .cross-link {
+      background:
+        radial-gradient(circle at top right, rgba(148,163,184,0.12), #020617 55%);
+      border-radius: var(--radius-xl);
+      border: 1px solid #1f2937;
+      padding: 1.6rem 1.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 1.4rem;
+      align-items: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    }
+
+    .cross-link h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .cross-link p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 30rem;
+    }
+
+    .cross-link-note {
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      margin-top: 0.55rem;
+    }
+
+    .cross-link-right {
+      text-align: right;
+    }
+
+    .btn-cross {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--silver);
+      background: #020617;
+      font-size: 0.86rem;
+      color: var(--accent);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.75);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-cross:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 48px rgba(0,0,0,0.9);
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      font-size: 0.8rem;
+    }
+
+    .faq-item {
+      background: var(--bg-elevated);
+      border-radius: 1rem;
+      border: 1px solid var(--border-soft);
+      padding: 0.95rem 0.95rem;
+    }
+
+    .faq-item h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .faq-item p {
+      color: var(--text-muted);
+    }
+
+    /* CONTACTO */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+
+    .contact-card {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.3rem 1.2rem;
+      font-size: 0.86rem;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.7);
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.7rem;
+      border: 1px solid #1f2933;
+      background: #020617;
+      color: var(--text-main);
+      font-size: 0.84rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .contact-small {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+    }
+
+    .contact-small strong {
+      color: var(--silver);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #111827;
+      padding: 1.5rem 0 1.6rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      .services-grid,
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .cross-link {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .cross-link-right {
+        text-align: left;
+      }
+      .faq-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-toggle {
+        display: block;
+      }
+      .nav.open .nav-links {
+        display: flex;
+        position: absolute;
+        right: 1.5rem;
+        top: 100%;
+        flex-direction: column;
+        padding: 0.9rem 1.1rem;
+        border-radius: 1rem;
+        background: #020617;
+        border: 1px solid #1f2937;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid,
+      .plans-grid,
+      .gallery-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .hero {
+        padding-top: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav" id="mainNav">
+      <div class="nav-left">
+        <a href="#inicio" class="nav-logo">
+          <img src="img/sonus-logo-light.png" alt="SonusKlang logo" />
+          <div class="nav-logo-text">
+            <span>SONUSKLANG</span>
+            <span>EL SONIDO QUE TE MUEVE</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#galeria">Galería</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://wa.me/593984617047" target="_blank" class="nav-cta">
+          <span>WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="nav-toggle" id="navToggle">☰</div>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Sonido, iluminación y organización de eventos</span>
+        </div>
+
+        <h1>
+          Producción técnica elegante para eventos
+          <span class="highlight">que se viven y se escuchan mejor.</span>
+        </h1>
+
+        <p class="hero-sub">
+          SonusKlang coordina el sonido, la iluminación y la parte técnica de tu evento,
+          desde bodas y 15 años hasta ferias, centros comerciales y eventos corporativos.
+          Tú te enfocas en disfrutar, nosotros en que todo se escuche perfecto.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/593984617047" target="_blank" class="btn-primary">
+            <span>📲 Cotizar por WhatsApp</span>
+          </a>
+          <a href="#paquetes" class="btn-secondary">
+            <span>Ver paquetes de evento</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><strong>Organización de eventos</strong> con soporte técnico completo</span>
+          <span><strong>Sonido, backline e iluminación</strong> para todo tipo de shows</span>
+          <span><strong>Aliado ideal</strong> para bandas, orquestas y DJs</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <img src="img/sonus-console-hero.jpg" alt="Consola de sonido SonusKlang" />
+          <div class="hero-card-header">
+            <div>
+              <div class="hero-card-title">Control total del sonido</div>
+              <div class="hero-card-tag">mezcla · monitores · escenario</div>
+            </div>
+            <span class="hero-card-pill">SonusKlang · Pro Audio</span>
+          </div>
+          <div class="hero-card-footer">
+            <span>Producción profesional para tu evento.</span>
+            <span>Quito · Ecuador</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <h2>Servicios SonusKlang</h2>
+        <p>
+          Desde un pequeño evento íntimo hasta un escenario completo, SonusKlang
+          se encarga del audio, la iluminación y la organización técnica para que
+          tu evento se vea y suene impecable.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <h3>Renta de sonido profesional</h3>
+          <p>
+            Sistemas de PA para diferentes capacidades, con mezcla equilibrada
+            y monitoreo adecuado para artistas y ponentes.
+          </p>
+          <ul>
+            <li>Parlantes principales y monitores de escenario</li>
+            <li>Subs para eventos con música en vivo</li>
+            <li>Consolas digitales y análogas</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <h3>Microfonía & backline</h3>
+          <p>
+            Equipamiento confiable para bandas, orquestas, conferencias y shows
+            en vivo.
+          </p>
+          <ul>
+            <li>Microfonía alámbrica e inalámbrica</li>
+            <li>DI boxes, stands y accesorios</li>
+            <li>Backline para bandas y artistas invitados</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <h3>Iluminación & ambiente</h3>
+          <p>
+            Diseño de luces que realza el escenario, la pista de baile
+            y la arquitectura del lugar.
+          </p>
+          <ul>
+            <li>Cabezas móviles y luces ambientales</li>
+            <li>Iluminación para pista y tarima</li>
+            <li>Efectos y programación según tu evento</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <h3>Organización técnica de eventos</h3>
+          <p>
+            Coordinación completa de la parte técnica para que todo fluya
+            en tiempos y logística.
+          </p>
+          <ul>
+            <li>Planeación y evaluación de necesidades</li>
+            <li>Coordinación con proveedores y locaciones</li>
+            <li>Supervisión técnica durante el evento</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <h3>Soporte para centros comerciales & ferias</h3>
+          <p>
+            Escenarios, activaciones y presentaciones en espacios comerciales
+            de alto flujo de público.
+          </p>
+          <ul>
+            <li>Montajes seguros y limpios</li>
+            <li>Sonido para animaciones y shows</li>
+            <li>Micrófonos para presentadores e invitados</li>
+          </ul>
+        </article>
+
+        <article class="service-card">
+          <h3>Soporte para bandas, orquestas y DJs</h3>
+          <p>
+            SonusKlang se convierte en tu equipo técnico de confianza
+            para shows recurrentes o únicos.
+          </p>
+          <ul>
+            <li>Stage plot y plan técnico</li>
+            <li>Monitoreo adecuado para cada músico</li>
+            <li>Integración con tu rider y equipo propio</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAQUETES -->
+  <section id="paquetes">
+    <div class="container">
+      <div class="section-header">
+        <h2>Paquetes para tu evento</h2>
+        <p>
+          Paquetes pensados para diferentes tamaños de evento.
+          Todos son personalizables según tu locación, necesidades de audio
+          y tipo de show. Escríbenos por WhatsApp para cotizar.
+        </p>
+      </div>
+
+      <div class="plans-grid">
+        <article class="plan">
+          <span class="tag">Eventos íntimos</span>
+          <h3>Paquete Básico</h3>
+          <p>Ideal para eventos pequeños, cocteles y presentaciones sencillas.</p>
+          <ul>
+            <li>Sistema de sonido para público reducido</li>
+            <li>1 consola + microfonía básica</li>
+            <li>Soporte técnico durante el evento</li>
+          </ul>
+          <p class="plan-note">Configuración adaptable según tu espacio.</p>
+          <a href="https://wa.me/593984617047?text=Hola%20SonusKlang,%20quiero%20info%20del%20Paquete%20B%C3%A1sico" target="_blank" class="plan-cta">
+            <span>Solicitar detalles por WhatsApp</span>
+          </a>
+        </article>
+
+        <article class="plan highlight">
+          <span class="tag">Bodas & 15 años</span>
+          <h3>Paquete Evento Social</h3>
+          <p>Pensado para bodas, 15 años y eventos sociales con pista de baile.</p>
+          <ul>
+            <li>Sonido para ceremonia y recepción</li>
+            <li>Iluminación para pista y tarima</li>
+            <li>Microfonía para maestro de ceremonias y speeches</li>
+            <li>Coordinación técnica previa al evento</li>
+          </ul>
+          <p class="plan-note">Personalizamos cada detalle según tu locación y horario.</p>
+          <a href="https://wa.me/593984617047?text=Hola%20SonusKlang,%20quiero%20info%20del%20Paquete%20Evento%20Social" target="_blank" class="plan-cta">
+            <span>Hablar con SonusKlang</span>
+          </a>
+        </article>
+
+        <article class="plan">
+          <span class="tag">Corporativos & shows</span>
+          <h3>Paquete Escenario Completo</h3>
+          <p>
+            Perfecto para conciertos, ferias, centros comerciales y eventos empresariales.
+          </p>
+          <ul>
+            <li>Sistema de PA de mayor cobertura</li>
+            <li>Monitores para músicos / ponentes</li>
+            <li>Consola digital y microfonía completa</li>
+            <li>Equipo técnico dedicado durante todo el evento</li>
+          </ul>
+          <p class="plan-note">Incluye coordinación técnica y prueba de sonido.</p>
+          <a href="https://wa.me/593984617047?text=Hola%20SonusKlang,%20quiero%20info%20del%20Paquete%20Escenario%20Completo" target="_blank" class="plan-cta">
+            <span>Coordinar mi evento</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <h2>Escenarios & momentos SonusKlang</h2>
+        <p>
+          Una muestra de montajes, escenarios y equipos que hemos utilizado en
+          distintos eventos. Cada espacio se diseña según tu necesidad.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="img/sonus-portal-stage-hero.jpg" alt="Escenario en centro comercial SonusKlang" />
+          <figcaption class="gallery-caption">Shows en centros comerciales</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="img/sonus-console-gallery-1.jpg" alt="Consola de mezcla profesional SonusKlang" />
+          <figcaption class="gallery-caption">Mezcla digital profesional</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="img/sonus-band-gallery-1.jpg" alt="Banda en vivo con sonido SonusKlang" />
+          <figcaption class="gallery-caption">Banda y artistas en vivo</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="img/sonus-console-gallery-2-vertical.jpg" alt="Detalle de consola de audio SonusKlang" />
+          <figcaption class="gallery-caption">Detalle del control de audio</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="img/sonus-rack-gallery-2.jpg" alt="Rack de sonido en evento SonusKlang" />
+          <figcaption class="gallery-caption">Rack y conexiones limpias</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="img/sonus-console-hero.jpg" alt="Consola iluminada SonusKlang" />
+          <figcaption class="gallery-caption">Sonido listo para tu evento</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSS LINK THE CLUB BAND -->
+  <section>
+    <div class="container">
+      <div class="cross-link">
+        <div>
+          <h3>¿Buscas también banda u orquesta en vivo?</h3>
+          <p>
+            SonusKlang se integra a la perfección con shows en vivo. Muy pronto
+            podrás conocer <strong>The Club Band</strong>, nuestra banda y orquesta
+            aliada para eventos sociales, corporativos y bares.
+          </p>
+          <p class="cross-link-note">
+            Desde el sonido hasta la música, tendrás todo coordinado con un solo equipo.
+          </p>
+        </div>
+        <div class="cross-link-right">
+          <!-- Cuando tengamos la web de The Club Band cambiamos el href -->
+          <a href="the-club-band.html" class="btn-cross">
+            <span>Explorar The Club Band</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Preguntas frecuentes</h2>
+        <p>
+          Algunas de las dudas que suelen tener nuestros clientes antes de contratar
+          a SonusKlang. Si tienes otra, escríbenos directamente por WhatsApp.
+        </p>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>¿Con cuánta anticipación debo reservar?</h3>
+          <p>
+            Lo ideal es reservar con varias semanas de anticipación, especialmente
+            en temporada alta de eventos. Sin embargo, revisamos disponibilidad
+            caso por caso; vale la pena escribirnos incluso si tu fecha está cerca.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>¿Incluyen transporte y armado del equipo?</h3>
+          <p>
+            Sí. Nuestros servicios contemplan el traslado, armado, prueba de sonido
+            y desmontaje del equipo dentro de la zona acordada. Si tu evento es fuera
+            de la ciudad, coordinamos los detalles logísticos contigo.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>¿Pueden trabajar con bandas, orquestas o DJs externos?</h3>
+          <p>
+            Claro. Nos adaptamos al rider técnico del artista y coordinamos todo
+            lo necesario para que se sientan cómodos en escenario: monitores,
+            microfonía, backline y tiempos de prueba de sonido.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>¿Qué tipo de eventos atienden?</h3>
+          <p>
+            Bodas, 15 años, eventos corporativos, centros comerciales, ferias,
+            lanzamientos de marca, conferencias, conciertos y mucho más. Cuéntanos
+            tu idea y diseñamos la solución técnica adecuada.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <h2>Hablemos de tu próximo evento</h2>
+        <p>
+          Cuéntanos fecha, tipo de evento y locación para enviarte una propuesta
+          personalizada. También puedes escribirnos directamente a WhatsApp.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Escríbenos</h3>
+          <form>
+            <div>
+              <label for="nombre">Nombre y apellido</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" />
+            </div>
+            <div>
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" />
+            </div>
+            <div>
+              <label for="evento">Tipo de evento</label>
+              <input type="text" id="evento" name="evento" placeholder="Boda, evento corporativo, feria, etc." />
+            </div>
+            <div>
+              <label for="mensaje">Detalles del evento</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Fecha tentativa, lugar, cantidad de personas, horarios..."></textarea>
+            </div>
+            <button type="button" class="btn-primary" onclick="window.location.href='https://wa.me/593984617047'">
+              Enviar por WhatsApp
+            </button>
+          </form>
+          <p class="contact-small">
+            También puedes escribirnos directamente a
+            <strong>sonusklang@gmail.com</strong>.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <h3>Datos de contacto</h3>
+          <p>
+            <strong>SonusKlang · El sonido que te mueve</strong><br />
+            Quito · Ecuador
+          </p>
+          <p class="contact-small" style="margin-top:0.8rem;">
+            WhatsApp: <strong>+593 98 461 7047</strong><br />
+            Correo: <strong>sonusklang@gmail.com</strong>
+          </p>
+          <p class="contact-small" style="margin-top:0.8rem;">
+            Instagram:<br />
+            <a href="https://www.instagram.com/sonusklang/" target="_blank">@sonusklang</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      © <span id="year"></span> SonusKlang · El sonido que te mueve.
+    </div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/sonusklang/" target="_blank">Instagram</a>
+      <a href="https://wa.me/593984617047" target="_blank">WhatsApp</a>
+      <span>Quito · Ecuador</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Año automático en el footer
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Menú móvil
+  const nav = document.getElementById("mainNav");
+  const navToggle = document.getElementById("navToggle");
+  navToggle.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+</script>
+
+</body>
+</html>
